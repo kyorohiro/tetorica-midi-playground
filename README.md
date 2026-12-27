@@ -219,3 +219,10 @@ Open **Shell** for project commands (`help`, `pwd`, `ls`, `cd`, `cat`, `mkdir`, 
 Start with an **empty** GitHub repository, commit locally, set its HTTPS `.git` URL, then push. Later fetch or fast-forward pull on the current branch. To open an existing repository as this FILES project, export the current cassette first, then run `git clone --replace HTTPS_URL .` from `/`. Plain clone refuses a nonempty project; checkout and merge remain unavailable. Public reads can proceed anonymously after native confirmation when no token matches the host. See the in-app [English](ui/README.md#github-and-https-remotes) / [Japanese](ui/README_jp.md#githubとhttps-remote) guide for commands.
 
 Native Git dependency notices are shipped in [ui/vendor/native-git](ui/vendor/native-git/README.md); the shared JavaScript Git engine notices remain in [ui/vendor/virtual-git](ui/vendor/virtual-git/README.md).
+
+## macOS DMG notarization
+
+Run `./deploy_mac.sh` with `APPLE_PASSWORD` set in the environment to build and notarize the signed disk images.
+Use `./deploy_mac.sh --notarize-only` to process existing signed images for the configured version without rebuilding.
+DMG submission can also use a Keychain profile set via `NOTARY_PROFILE`. Valid stapled tickets skip submission.
+Stapling updates each DMG in place. Distribute only after the signature, ticket and Gatekeeper checks pass.
